@@ -1,0 +1,33 @@
+---
+interface Props {
+  kind: import('../data/breads').BreadArtwork;
+}
+import { Image } from 'astro:assets';
+import sourdough from '../assets/sourdough.svg';
+import baguette from '../assets/baguette.svg';
+import naan from '../assets/naan.svg';
+import challah from '../assets/challah.svg';
+import injera from '../assets/injera.svg';
+import white from '../assets/white.svg';
+import wheat from '../assets/wheat.svg';
+import raisin from '../assets/raisin.svg';
+import lentil from '../assets/lentil.svg';
+
+const { kind } = Astro.props;
+const pictures = {
+  sourdough: { src: sourdough, alt: 'Illustration of a round, golden sourdough loaf with flour-dusted scoring and a slice showing an open crumb.' },
+  baguette: { src: baguette, alt: 'Illustration of two slender golden baguettes with diagonal scores on a linen cloth.' },
+  naan: { src: naan, alt: 'Illustration of pillowy teardrop-shaped naan with browned blisters and green herbs.' },
+  challah: { src: challah, alt: 'Illustration of a glossy golden braided challah loaf sprinkled with sesame seeds.' },
+  injera: { src: injera, alt: 'Illustration of soft, porous injera flatbreads, one rolled beside a round bread on a platter.' },
+  white: { src: white, alt: 'Illustration of a domed white sandwich loaf and soft, pale slices on a wooden board.' },
+  wheat: { src: wheat, alt: 'Illustration of a brown whole wheat loaf with a sliced end and wheat stalks.' },
+  raisin: { src: raisin, alt: 'Illustration of a cinnamon-colored loaf and a slice dotted with dark raisins, beside cinnamon sticks.' },
+  lentil: { src: lentil, alt: 'Illustration of golden red lentil flatbreads on a plate beside a small bowl of dry split red lentils.' },
+};
+---
+<Image src={pictures[kind].src} alt={pictures[kind].alt} />
+
+<style>
+  img { display: block; width: 100%; height: auto; }
+</style>

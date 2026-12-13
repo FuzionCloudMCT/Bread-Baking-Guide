@@ -38,6 +38,18 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.12; }
 .footer-brand { font-family: var(--serif); font-size: 21px; color: var(--ink); }
 .site-footer p { margin: 0; }
 .site-footer > span { margin-left: auto; }
+.content-page { padding-block: 42px 60px; }
+.page-intro { max-width: 760px; text-align: center; margin: 10px auto 34px; }
+.page-intro .eyebrow { font-size: 10px; line-height: 1.8; }
+.page-intro h1 { font-size: clamp(42px, 5vw, 65px); letter-spacing: -.04em; margin-bottom: 25px; }
+.page-intro h1 em { font-weight: 400; color: var(--rust); }
+.page-intro > p:last-child { max-width: 620px; margin-inline: auto; font-size: 15px; color: var(--muted); line-height: 1.9; }
+.page-jumps { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-block: 25px; }
+.page-jumps a { font-size: 12px; padding: 8px 18px; border: 1px solid var(--line); border-radius: 25px; background: var(--paper); }
+.page-jumps a:hover { border-color: var(--rust); color: var(--rust); }
+.content-note { padding: 30px 35px; background: #eeeee3; border-radius: 5px; }
+.content-note h2 { font-size: 28px; letter-spacing: -.02em; }
+.content-note p:not(.eyebrow) { color: var(--muted); font-size: 12px; line-height: 1.9; }
 @media (max-width: 800px) {
   .container { width: calc(100% - 40px); }
   .header-note { display: none; }
@@ -45,4 +57,5 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.12; }
   .navigation a { padding-block: 8px; }
   .site-footer { flex-wrap: wrap; gap: 6px 20px; }
   .site-footer > span { margin-left: 0; }
+  .content-note { padding: 25px; }
 }

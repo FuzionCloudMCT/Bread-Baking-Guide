@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BreadPicture from '../components/BreadPicture.astro';
+import { recipes } from '../data/recipes';
+import { pageUrl } from '../data/topics';
+---
+<BaseLayout title="Basic Recipes | The Bread Table" description="Five approachable bread recipes: overnight sourdough, white sandwich bread, whole wheat, cinnamon raisin, and red lentil flatbread." current="basic-recipes">
+  <div class="content-page container">
+    <header class="page-intro">
+      <p class="eyebrow">FLOUR ON YOUR HANDS. SOMETHING GOOD AHEAD.</p>
+      <h1>One recipe.<br /><em>A whole lot of possibility.</em></h1>
+      <p>Five friendly places to begin. Choose a loaf, gather your ingredients, and give yourself permission to learn as you go.</p>
+    </header>
+    <nav class="page-jumps" aria-label="Jump to a bread recipe">
+      <a href="#sourdough">Sourdough</a><a href="#white">White</a><a href="#wheat">Whole wheat</a><a href="#raisin">Raisin</a><a href="#lentil">Lentil</a>
+    </nav>
+    <aside class="recipe-basics" aria-labelledby="before-title">
+      <h2 id="before-title">Before the apron goes on</h2>
+      <p>Read the whole recipe first. Weigh ingredients where weights are given, use <strong>instant yeast</strong> when specified, and treat rise times as a guide. Oven temperatures are for conventional, non-fan ovens. Don’t taste raw flour dough or uncooked lentil batter. Let loaves cool before slicing.</p>
+      <p>New to sourdough? You’ll need an established, active starter. <a href="https://www.kingarthurbaking.com/recipes/sourdough-starter-recipe">King Arthur’s starter guide</a> explains how to build one; that preparation is additional to the recipe time.</p>
+    </aside>
+    <div class="recipes">
+      {recipes.map((recipe, index) => (
+        <article class="recipe" id={recipe.id} aria-labelledby={`${recipe.id}-title`}>
+          <div class="recipe-overview">
+            <figure><BreadPicture kind={recipe.artwork} /><figcaption>Original illustration · serving inspiration</figcaption></figure>
+            <div class="recipe-intro">
+              <p class="eyebrow">RECIPE 0{index + 1} / {recipe.label}</p>
+              <h2 id={`${recipe.id}-title`}>{recipe.name}</h2>
+              <p>{recipe.description}</p>
+              <dl><div><dt>Makes</dt><dd>{recipe.yield}</dd></div><div><dt>Allow</dt><dd>{recipe.time}</dd></div><div><dt>You’ll need</dt><dd>{recipe.equipment}</dd></div></dl>
+            </div>
+          </div>
+          <details class="recipe-instructions">
+            <summary>Ingredients & step-by-step recipe <span aria-hidden="true">+</span></summary>
+            <div class="recipe-method">
+              <section aria-labelledby={`${recipe.id}-ingredients`}><h3 id={`${recipe.id}-ingredients`}>Gather your ingredients</h3><ul>{recipe.ingredients.map((ingredient) => <li>{ingredient}</li>)}</ul><p class="allergens">{recipe.allergens}</p></section>
+              <section aria-labelledby={`${recipe.id}-method`}><h3 id={`${recipe.id}-method`}>Let’s make it</h3><ol>{recipe.steps.map((step) => <li>{step}</li>)}</ol></section>
+            </div>
+            <div class="recipe-footnotes">
+              <p><strong>A little baker’s wisdom</strong> {recipe.tip}</p>
+              <p><strong>Save some for later</strong> {recipe.storage}</p>
+              <p class="recipe-source"><a href={recipe.source.url}>{recipe.source.name} <span aria-hidden="true">↗</span></a><br />{recipe.source.note}</p>
+            </div>
+          </details>
+        </article>
+      ))}
+    </div>
+    <aside class="content-note">
+      <h2>The next loaf is always a new beginning.</h2>
+      <p>These source-based adaptations are written for this guide, not claimed as our own kitchen-tested recipes. Flour, equipment, and room temperature affect results; follow the linked originals for additional troubleshooting.</p>
+      <a class="text-link" href={pageUrl('share-your-favorites')}>Tell us which bread has your heart <span aria-hidden="true">→</span></a>
+    </aside>
+  </div>
+</BaseLayout>
+
+<style>
+  .recipe-basics { border-block: 1px solid var(--line); padding-block: 24px; margin-block: 30px 38px; }
+  .recipe-basics h2 { font-size: 25px; margin-bottom: 13px; }
+  .recipe-basics p { font-size: 12px; color: var(--muted); line-height: 1.9; margin-bottom: 10px; }
+  .recipe-basics p:last-child { margin-bottom: 0; }
+  .recipe-basics a, .recipe-source a { text-decoration: underline; text-underline-offset: 3px; color: var(--rust); }
+  .recipes { display: grid; gap: 32px; margin-bottom: 45px; }
+  .recipe { border: 1px solid var(--line); background: var(--paper); border-radius: 5px; overflow: hidden; scroll-margin-top: 25px; }
+  .recipe-overview { display: grid; grid-template-columns: .9fr 1.1fr; }
+  figure { margin: 0; align-self: start; }
+  figcaption { font-size: 9px; padding: 9px 18px; color: var(--muted); }
+  .recipe-intro { padding: 29px; }
+  .recipe-intro .eyebrow { font-size: 8px; line-height: 1.9; }
+  h2 { font-size: 33px; letter-spacing: -.025em; margin-bottom: 16px; }
+  .recipe-intro > p:not(.eyebrow) { color: var(--muted); font-size: 13px; line-height: 1.9; }
+  dl { margin-bottom: 0; font-size: 11px; }
+  dl > div { display: grid; grid-template-columns: 70px 1fr; gap: 12px; margin-top: 10px; }
+  dt { color: var(--olive); font-weight: 700; }
+  dd { margin: 0; color: var(--muted); }
+  summary { display: flex; justify-content: space-between; align-items: center; cursor: pointer; color: var(--rust); background: #f1eee3; padding: 17px 27px; font-size: 13px; font-weight: 700; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary:focus-visible { outline: 3px solid var(--rust); outline-offset: -5px; }
+  summary span { font-size: 23px; font-weight: 400; }
+  details[open] summary span { transform: rotate(45deg); }
+  .recipe-method { display: grid; grid-template-columns: .8fr 1.2fr; gap: 35px; padding: 32px 28px 15px; }
+  h3 { font-size: 24px; margin-bottom: 20px; }
+  ul, ol { padding-left: 20px; margin-bottom: 0; }
+  li { font-size: 12px; line-height: 1.9; margin-bottom: 13px; color: var(--muted); padding-left: 4px; }
+  ol li::marker { color: var(--rust); font-weight: 700; }
+  .allergens { font-size: 10px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 15px; margin-top: 22px; }
+  .recipe-footnotes { padding: 0 28px 24px; }
+  .recipe-footnotes p { font-size: 11px; line-height: 1.9; color: var(--muted); }
+  .recipe-footnotes strong { color: var(--ink); }
+  .recipe-source { border-top: 1px solid var(--line); padding-top: 17px; margin-bottom: 0; }
+  @media (max-width: 760px) { .recipe-overview, .recipe-method { grid-template-columns: 1fr; } .recipe-intro { padding: 24px; } .recipe-method { gap: 23px; padding: 25px; } }
+</style>

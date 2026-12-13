@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BreadIcon from '../components/BreadIcon.astro';
+import { favoriteBreads } from '../scripts/favorites-storage';
+---
+<BaseLayout title="Share Your Favorites | The Bread Table" description="Leave a little love for your favorite bread on a no-login favorites board saved locally in your browser." current="share-your-favorites">
+  <div class="content-page container">
+    <header class="page-intro">
+      <p class="eyebrow">EVERY LOAF HAS ITS PEOPLE</p>
+      <h1>What’s your<br /><em>kind of bread?</em></h1>
+      <p>The crusty heel, the raisin-studded slice, the naan that scoops up the last bit of sauce. Tell us which bread has a place at your table.</p>
+    </header>
+    <aside class="local-note" aria-labelledby="local-title"><span><BreadIcon /></span><div><h2 id="local-title">Your own little corner of the table.</h2><p>No account needed. Comments are saved <strong>only in this browser on this device and site address</strong>, not sent to a server or shared with other visitors. Clearing browser data removes them; private browsing may not keep them. Anyone using this browser can read or remove them, so don’t include personal or sensitive information.</p></div></aside>
+    <p id="comments-error" class="comments-error" role="alert" hidden></p>
+    <p id="comments-status" class="comments-status" role="status" aria-live="polite" aria-atomic="true"></p>
+    <button id="retry-comments" type="button" class="board-button" hidden>Try loading comments again</button>
+    <div class="favorites-layout">
+      <section class="comment-form-panel" aria-labelledby="form-title">
+        <p class="eyebrow">LEAVE A LITTLE BREAD LOVE</p>
+        <h2 id="form-title">Pull up a chair.</h2>
+        <form id="favorite-form">
+          <fieldset id="favorite-fields" disabled>
+            <legend class="visually-hidden">Write a favorite bread comment</legend>
+            <label for="baker-name">Name or nickname</label>
+            <input id="baker-name" name="name" type="text" required maxlength="40" autocomplete="off" placeholder="What should we call you?" />
+            <label for="favorite-bread">Your favorite bread</label>
+            <select id="favorite-bread" name="bread" required><option value="">Choose a bread…</option>{favoriteBreads.map((bread) => <option value={bread}>{bread}</option>)}</select>
+            <label for="favorite-message">What makes it special?</label>
+            <textarea id="favorite-message" name="message" rows="5" required minlength="3" maxlength="1000" aria-describedby="message-hint" placeholder="A favorite way to eat it, a happy memory, or simply the best bit…"></textarea>
+            <p id="message-hint" class="field-hint">3–1,000 characters. Plain text only. Up to 100 comments on this browser.</p>
+            <button type="submit" class="button">Save my comment locally <span aria-hidden="true">→</span></button>
+          </fieldset>
+        </form>
+        <noscript><p class="comments-error">JavaScript is required to save and display local comments. No comments are sent anywhere.</p></noscript>
+      </section>
+      <section class="comments-panel" aria-labelledby="board-title">
+        <p class="eyebrow">NOTES FROM THIS BROWSER</p>
+        <h2 id="board-title">Around your table.</h2>
+        <p id="comment-count" class="comment-count" tabindex="-1">Local comments appear here when JavaScript and browser storage are available.</p>
+        <div id="comments-empty" class="comments-empty" hidden><span><BreadIcon /></span><h3>The first slice is yours.</h3><p>No comments yet on this browser. Start with a bread you love.</p></div>
+        <ul id="favorite-comments" class="favorite-comments"></ul>
+        <button id="clear-comments" type="button" class="board-button clear-comments" hidden>Clear all comments on this browser</button>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import '../scripts/favorites';
+</script>
+
+<style>
+  [hidden] { display: none !important; }
+  .local-note { display: flex; gap: 20px; align-items: center; padding: 23px 28px; background: #eeeee3; border-radius: 5px; margin-bottom: 25px; }
+  .local-note > span { flex: 0 0 49px; color: var(--olive); }
+  .local-note svg { display: block; width: 49px; }
+  .local-note h2 { font-size: 24px; margin-bottom: 10px; }
+  .local-note p { color: var(--muted); font-size: 11px; line-height: 1.9; margin-bottom: 0; }
+  .favorites-layout { display: grid; grid-template-columns: 1fr 1.1fr; gap: 35px; margin-top: 20px; align-items: start; }
+  .comment-form-panel { background: var(--paper); border: 1px solid var(--line); padding: 29px; border-radius: 5px; }
+  .favorites-layout h2 { font-size: 32px; letter-spacing: -.025em; }
+  .favorites-layout .eyebrow { font-size: 9px; }
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  fieldset:disabled { opacity: .6; }
+  label { display: block; font-size: 12px; font-weight: 700; margin-block: 20px 8px; }
+  input, select, textarea { font: inherit; font-size: 13px; color: var(--ink); background: var(--paper); border: 1px solid #a6a18f; border-radius: 3px; padding: 12px; width: 100%; }
+  input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
+  textarea { resize: vertical; min-height: 130px; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px solid var(--rust); outline-offset: 3px; }
+  button { font-family: inherit; cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  .button { border: 0; margin-top: 12px; max-width: 100%; }
+  .field-hint { font-size: 10px; line-height: 1.7; color: var(--muted); margin-block: 7px 0; }
+  .comments-panel { padding-top: 20px; }
+  .comment-count { font-size: 11px; color: var(--muted); margin-bottom: 25px; }
+  .comments-empty { border: 1px dashed #b6b9a2; padding: 35px 25px; text-align: center; border-radius: 5px; }
+  .comments-empty > span { display: block; width: 65px; margin: 0 auto 15px; color: var(--olive); }
+  .comments-empty h3 { font-size: 27px; margin-bottom: 14px; }
+  .comments-empty p { font-size: 12px; color: var(--muted); margin-bottom: 0; }
+  .favorite-comments { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+  .favorite-comments :global(.favorite-comment) { padding: 23px; border: 1px solid var(--line); border-radius: 5px; background: var(--paper); overflow-wrap: anywhere; }
+  .favorite-comments :global(h3) { font-size: 23px; margin-bottom: 10px; }
+  .favorite-comments :global(time) { display: block; color: var(--muted); font-size: 10px; margin-bottom: 14px; }
+  .favorite-comments :global(.comment-message) { color: var(--muted); font-size: 13px; line-height: 1.8; white-space: pre-wrap; }
+  .favorite-comments :global(.remove-comment) { font-family: inherit; cursor: pointer; border: 0; border-bottom: 1px solid var(--rust); padding: 3px 0; color: var(--rust); background: transparent; font-size: 11px; }
+  .favorite-comments :global(.remove-comment:focus-visible) { outline: 3px solid var(--rust); outline-offset: 4px; }
+  .comments-error { border: 1px solid var(--rust); background: #f7e9dd; padding: 15px; color: var(--rust-dark); font-size: 13px; overflow-wrap: anywhere; }
+  .comments-status { color: var(--olive); font-size: 13px; }
+  .comments-status:empty { display: none; }
+  .board-button { border: 1px solid var(--rust); background: transparent; color: var(--rust); border-radius: 3px; padding: 10px 15px; font-size: 11px; }
+  .clear-comments { margin-top: 23px; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (max-width: 760px) { .favorites-layout { grid-template-columns: 1fr; gap: 20px; } .local-note { align-items: start; padding: 22px; gap: 14px; } .local-note > span { flex-basis: 35px; } .local-note svg { width: 35px; } .comment-form-panel { padding: 23px; } }
+</style>

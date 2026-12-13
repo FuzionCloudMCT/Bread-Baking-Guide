@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420">
+  <defs><pattern id="pores" width="23" height="21" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="3" fill="#a38968"/><circle cx="18" cy="16" r="2" fill="#ad9374"/></pattern></defs>
+  <rect width="640" height="420" fill="#e4e6d9"/><ellipse cx="320" cy="249" rx="247" ry="126" fill="#9e7856"/><ellipse cx="320" cy="235" rx="241" ry="123" fill="#caa878"/>
+  <ellipse cx="302" cy="219" rx="200" ry="105" fill="#c5ad8b" stroke="#af9270" stroke-width="3"/><ellipse cx="302" cy="219" rx="192" ry="99" fill="url(#pores)"/>
+  <g transform="rotate(-15 376 281)"><path d="M230 242h231c51 0 51 70 0 70H230Z" fill="#c0a482" stroke="#997e5d" stroke-width="3"/><ellipse cx="230" cy="277" rx="27" ry="35" fill="#d3bd9d" stroke="#997e5d" stroke-width="3"/><ellipse cx="230" cy="277" rx="16" ry="24" fill="#a88a67"/><path d="M270 253h168M269 264h176M271 278h169M272 291h165" stroke="#ab8d69" stroke-width="3" stroke-dasharray="2 13" stroke-linecap="round"/></g>
+  <path d="M125 319c24 26 52 38 84 41M451 132c31 11 55 28 70 48" fill="none" stroke="#72583e" stroke-width="3"/>
+</svg>

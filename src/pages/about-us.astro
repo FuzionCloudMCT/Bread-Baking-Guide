@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BreadPicture from '../components/BreadPicture.astro';
+import { pageUrl } from '../data/topics';
+---
+<BaseLayout title="About Us | The Bread Table" description="Meet the fictional neighbors behind The Bread Table, a welcoming little corner for curious home bakers." current="about-us">
+  <div class="content-page container">
+    <header class="page-intro">
+      <p class="eyebrow">PULL UP A CHAIR. THE KETTLE’S ON.</p>
+      <h1>It started with a loaf.<br /><em>And one extra chair.</em></h1>
+      <p>A little flour on the floor, a very enthusiastic starter, and the belief that good things are better when shared.</p>
+    </header>
+    <div class="about-story">
+      <figure><BreadPicture kind="sourdough" /><figcaption>An illustrated loaf from our imaginary kitchen.</figcaption></figure>
+      <section aria-labelledby="story-title">
+        <p class="eyebrow">OUR MAKE-BELIEVE BEGINNINGS</p>
+        <h2 id="story-title">The table that kept getting bigger.</h2>
+        <p>In the story of The Bread Table, it begins on a rainy Saturday in the imaginary village of Crumbwick. Nora, an enthusiastic gardener with a stubbornly flat first loaf, knocks on her neighbor Eli’s door to borrow a bread pan. Eli offers a pan, a cup of tea, and one excellent piece of advice: “Give it a little time.”</p>
+        <p>The next weekend there are two loaves and three chairs. By spring, neighbors are arriving with bowls under their arms, handwritten recipe cards, and very strong opinions about raisins. A small kitchen table becomes the place to swap a starter, ask a “silly” question, and cut an extra slice.</p>
+        <p>That is the feeling behind this guide: not a perfect bakery window, but a welcoming kitchen where curiosity matters more than a flawless crust.</p>
+      </section>
+    </div>
+    <section class="values" aria-labelledby="values-title">
+      <p class="eyebrow">WHAT WE MAKE ROOM FOR</p>
+      <h2 id="values-title">Simple ingredients. Generous spirits.</h2>
+      <div class="values-grid">
+        <article><span aria-hidden="true">01</span><h3>Small beginnings</h3><p>You don’t need every gadget or an heirloom starter. One bowl, one recipe, one happy attempt is plenty.</p></article>
+        <article><span aria-hidden="true">02</span><h3>Room to learn</h3><p>A lopsided loaf still makes excellent toast. We favor useful guidance, clear sources, and another try.</p></article>
+        <article><span aria-hidden="true">03</span><h3>A wider table</h3><p>Bread carries stories across cultures and generations. We approach those traditions with curiosity and respect.</p></article>
+      </div>
+    </section>
+    <aside class="contact content-note" aria-labelledby="contact-title">
+      <div><p class="eyebrow">POSTCARDS FROM CRUMBWICK</p><h2 id="contact-title">An imaginary address. A real warm welcome.</h2><p><strong>Demo contact details — not monitored:</strong><br /><span class="placeholder-email">hello@thebreadtable.example</span><br />The Bread Table, 12 Flour Lane, Crumbwick, Imaginary County</p><p>The story, people, village, and contact details on this page are fictional placeholders. The reserved <code>.example</code> email domain is not a working contact address.</p></div>
+      <a class="button" href={pageUrl('share-your-favorites')}>Leave a favorite on this browser <span aria-hidden="true">→</span></a>
+    </aside>
+  </div>
+</BaseLayout>
+
+<style>
+  .about-story { display: grid; grid-template-columns: .9fr 1.1fr; gap: 42px; align-items: center; margin-block: 42px 50px; }
+  figure { margin: 0; border-radius: 5px; overflow: hidden; background: var(--paper); }
+  figcaption { font-size: 10px; padding: 12px 17px; color: var(--muted); }
+  .about-story h2 { font-size: 34px; letter-spacing: -.025em; }
+  .about-story p:not(.eyebrow) { font-size: 13px; line-height: 1.9; color: var(--muted); }
+  .values { border-top: 1px solid var(--line); padding-top: 34px; margin-bottom: 40px; }
+  .values > h2 { font-size: 32px; }
+  .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+  .values article > span { font-family: var(--serif); color: var(--rust); }
+  h3 { font-size: 26px; margin-block: 12px; }
+  .values article p { color: var(--muted); font-size: 12px; line-height: 1.9; }
+  .contact .button { margin-top: 10px; }
+  .placeholder-email { color: var(--rust); overflow-wrap: anywhere; }
+  @media (max-width: 760px) { .about-story, .values-grid { grid-template-columns: 1fr; gap: 24px; } }
+</style>
