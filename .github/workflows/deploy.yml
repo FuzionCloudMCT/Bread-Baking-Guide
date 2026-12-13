@@ -25,6 +25,7 @@ jobs:
         uses: withastro/action@v6
         with:
           node-version: 24
+          out-dir: docs
       - name: Test comment storage
         run: node --test tests/favorites-storage.test.mjs
 
