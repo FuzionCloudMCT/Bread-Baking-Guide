@@ -1,0 +1,21 @@
+---
+interface Props {
+  kind?: 'bowl' | 'loaf' | 'recipe';
+}
+const { kind = 'loaf' } = Astro.props;
+---
+<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {kind === 'bowl' ? (
+    <>
+      <path d="M10 28h44c-1 15-9 24-22 24S11 43 10 28Z M7 28h50 M23 52v4h18v-4 M40 25l10-17 M25 10c-6 6 6 8 0 14 M33 7c-6 6 6 8 0 14" />
+    </>
+  ) : kind === 'recipe' ? (
+    <>
+      <path d="M17 8h29v48H17a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6Z M17 8v48 M25 36h13 M25 43h10 M25 21c0-5 13-5 13 0v6H25Z M29 19l2 3 M34 18l2 3" />
+    </>
+  ) : (
+    <>
+      <path d="M8 37c0-16 11-25 26-25 14 0 22 10 22 25v9c-8 7-39 7-48 0Z M9 41c10 6 37 6 46 0 M21 21l6 9 M32 17l6 10 M43 21l5 8" />
+    </>
+  )}
+</svg>

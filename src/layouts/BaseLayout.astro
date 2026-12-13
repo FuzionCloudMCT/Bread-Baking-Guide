@@ -1,0 +1,51 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+  current?: string;
+}
+import '../styles/global.css';
+import BreadIcon from '../components/BreadIcon.astro';
+import { topics, pageUrl } from '../data/topics';
+
+const {
+  title = 'The Bread Table | A little flour. A lot of joy.',
+  description = 'A warm, welcoming introduction to baking bread at home. Explore equipment, bread types, and beginner recipes.',
+  current = '',
+} = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f8f4eb" />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-top container">
+        <a class="brand" href={pageUrl()} aria-label="The Bread Table home">
+          <span class="brand-icon"><BreadIcon /></span>
+          <span>The Bread Table<span class="brand-caption">GOOD BREAD. SIMPLE BEGINNINGS.</span></span>
+        </a>
+        <span class="header-note">Made with flour, patience & a little love.</span>
+      </div>
+      <nav class="container navigation" aria-label="Main navigation">
+        <a href={pageUrl()} aria-current={current === '' ? 'page' : undefined}>Home</a>
+        {topics.map((topic) => (
+          <a href={pageUrl(topic.slug)} aria-current={current === topic.slug ? 'page' : undefined}>{topic.title}</a>
+        ))}
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer container">
+      <a class="footer-brand" href={pageUrl()}>The Bread Table</a>
+      <p>A little flour. A lot of joy.</p>
+      <span>A guide for the home baker.</span>
+    </footer>
+  </body>
+</html>
